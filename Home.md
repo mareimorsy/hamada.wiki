@@ -1,7 +1,7 @@
 # SEO : 404 Analysis scripts!
 Here is a documentation for how to use the following tools to help you analyzing some of 404 links
 ## Components
-* **ELB Crawler** : It's a nodeJS script which extracts 404 links from Amazon Elastic Load Balancer.
+* **[ELB Crawler](#elb-crawler)** : It's a nodeJS script which extracts 404 links from Amazon Elastic Load Balancer.
 * **404.sh** : It's a BASH script which extracts actual 404 links from a bunch of links like GWT sample.
 * **Shortcode (encoder/decoder)** : nodeJS scripts to convert restaurant shortcode to ID and vice versa.
 * **Published in legacy DB and return 404** : nodeJS script to get restaurants that returns 404 from ELB or GWT sample and were published in `elmenus` DB.
@@ -12,3 +12,15 @@ Here is a documentation for how to use the following tools to help you analyzing
 * **Duplicated Branches** : nodeJS script to get duplicated branches in `elmenus_ordering`.
 * **Arabic URLs without search results** : nodeJS script to get Arabic URL that might have encoding issues excluding Arabic search results from a group of URLs.
 * **Single (Photo/Review)** : nodeJS script to get single photo/review URLs from a group of results.
+# Ground Rules (بديهيات)
+Here's some basic intuitive rules I'd like to indicate before we start
+* BASH scripts has to be executable first before you run it `chmod +x <script_name>.sh`.
+* for NodeJS scripts, you have to run `npm install` or `npm i` before you run it.
+* for NodeJS scripts that connects to DB you have to modify mysql configurantions in `config.js` file with the current config before you run it.`
+* There's only 3 ways AFAIK to connect to DB :
+  * Download the whole DB and work offline! - not recommended for someone who is not intended to work at elmenus for over 6 months! (Just kidding) ... PS : Rawash might block your IP address during downloading process (I'm not kidding BTW) - 
+  * Run the script inside a docker container which has nodejs and mysql-client installed, well good luck with that!
+  * Port forwarding MySQL DB `kubectl port-forward mysql-slave-0 3306`
+* AGAIN PLEASE DON'T FORGET to modify mysql configurantions in `config.js` file with the current config before you run it. Depending on which way you've chosen ... configuration will be different
+## ELB Crawler
+It's a nodeJS script which extracts 404 links from Amazon Elastic Load Balancer, excluding POST requests and API calls
