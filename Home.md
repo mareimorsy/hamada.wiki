@@ -24,3 +24,15 @@ Here's some basic intuitive rules I'd like to indicate before we start
 * AGAIN PLEASE DON'T FORGET to modify mysql configurantions in `config.js` file with the current config before you run it. Depending on which way you've chosen ... configuration will be different
 ## ELB Crawler
 It's a nodeJS script which extracts 404 links from Amazon Elastic Load Balancer, excluding POST requests and API calls
+### Usage
+```
+$ node elb_crawler.js [[year] [<month>] [<day>]]
+```
+### Examples
+```
+$ node elb_crawler.js 2018 12 02
+$ node elb_crawler.js 2018 12
+$ node elb_crawler.js 2018
+$ node elb_crawler.js
+$ ./elb_crawler.js
+```
