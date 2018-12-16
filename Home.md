@@ -146,4 +146,9 @@ It's a nodeJS script to get Arabic URLs that might have encoding issues excludin
 $ node arabic_urls_without_search_results.js > report.csv
 ```
 # Single (Photo/Review)
-It's a nodeJS script to get single photo/review URLs from a group of results.
+It's a nodeJS script to get single photo/review URLs from a group of results. PS: It requires a file that contains URL called `sorted_urls.txt`
+### Example
+```
+$ node single-photo.js > report.csv
+$ node single-review.js > report.csv
+```
