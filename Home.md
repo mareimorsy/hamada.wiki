@@ -7,7 +7,7 @@ Here is a documentation for how to use the following tools to help you analyzing
 * **[Published in legacy DB and return 404](#published-in-legacy-db-and-return-404)** : nodeJS script to get restaurants that returns 404 from ELB or GWT sample and were published in `elmenus` DB.
 * **[Published in elmenus and unpublished in elmenus_ordering](#published-in-elmenus-and-unpublished-in-elmenus_ordering)** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **[Published In v4 but unpublished in v5](#published-in-v4-but-unpublished-in-v5)** : nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
-* **Published in elmenus and unpublished in elmenus_ordering** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
+* **[Published in elmenus and unpublished in elmenus_ordering](#published-in-elmenus-and-unpublished-in-elmenus_ordering-1)** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **Duplicated Restaurants** : nodeJS script to duplicated restaurants in `elmenus_ordering`.
 * **Duplicated Branches** : nodeJS script to get duplicated branches in `elmenus_ordering`.
 * **Arabic URLs without search results** : nodeJS script to get Arabic URL that might have encoding issues excluding Arabic search results from a group of URLs.
@@ -91,4 +91,10 @@ ORDER BY v4_state ASC
 ### Example :
 ```
 $ node published_in_v4_but_unpublished_in_v5.js > report.csv
+```
+# Published in elmenus and unpublished in elmenus_ordering
+It's nodeJS script to get restaurants that were **closed** and published in `elmenus` DB and unpublished in `elmenus_ordering`.
+### Example :
+```
+$ node published_in_elmenus_unpublished_in_elmenus_ordering.js > report.csv
 ```
