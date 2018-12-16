@@ -43,3 +43,11 @@ $ mkdir -p $YEAR/$MONTH/$DAY
 $ cd $YEAR/$MONTH
 $ aws s3 cp s3://route-stg-logs/elmenus/AWSLogs/733416403288/elasticloadbalancing/us-east-1/$YEAR/$MONTH/$DAY ./DAY --recursive
 ```
+# 404.sh
+It's a BASH script which extracts actual 404 links from a bunch of links such as Google Web Kit(GWT) sample, `elb_crawler.js` output or any text file which has a URL at each line. the links file must be called `links.txt` and it's gonna return a file called `404_links` as output 
+### Usage :
+```
+$ nohup ./404.sh &
+$ tail -f nohup.out
+$ tail -f 404_links
+```
