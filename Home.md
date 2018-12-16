@@ -10,8 +10,8 @@ Here is a documentation for how to use the following tools to help you analyzing
 * **[Published in elmenus and unpublished in elmenus_ordering](#published-in-elmenus-and-unpublished-in-elmenus_ordering-1)** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **[Duplicated Restaurants](#duplicated-restaurants)** : nodeJS script to duplicated restaurants in `elmenus_ordering`.
 * **[Duplicated Branches](#duplicated-branches)** : nodeJS script to get duplicated branches in `elmenus_ordering`.
-* **Arabic URLs without search results** : nodeJS script to get Arabic URL that might have encoding issues excluding Arabic search results from a group of URLs.
-* **Single (Photo/Review)** : nodeJS script to get single photo/review URLs from a group of results.
+* **[Arabic URLs without search results](#arabic-urls-without-search-results)** : nodeJS script to get Arabic URLs that might have encoding issues excluding Arabic search results from a group of URLs.
+* **[Single (Photo/Review)](#single-photoreview)** : nodeJS script to get single photo/review URLs from a group of results.
 # Ground Rules (بديهيات)
 Here's some basic intuitive rules I'd like to indicate before we start
 * BASH scripts has to be executable first before you run it `chmod +x <script_name>.sh`.
@@ -139,3 +139,11 @@ AND branch.restaurant_uuid = report.restaurant_uuid
 AND branch.area_uuid = area.uuid
 ORDER BY replicas desc, report.name_en, report.address_en
 ```
+# Arabic URLs without search results
+It's a nodeJS script to get Arabic URLs that might have encoding issues excluding Arabic search results from a group of URLs.
+### Example :
+```
+$ node arabic_urls_without_search_results.js > report.csv
+```
+# Single (Photo/Review)
+It's a nodeJS script to get single photo/review URLs from a group of results.
