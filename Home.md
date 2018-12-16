@@ -8,8 +8,8 @@ Here is a documentation for how to use the following tools to help you analyzing
 * **[Published in elmenus and unpublished in elmenus_ordering](#published-in-elmenus-and-unpublished-in-elmenus_ordering)** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **[Published In v4 but unpublished in v5](#published-in-v4-but-unpublished-in-v5)** : nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **[Published in elmenus and unpublished in elmenus_ordering](#published-in-elmenus-and-unpublished-in-elmenus_ordering-1)** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
-* **Duplicated Restaurants** : nodeJS script to duplicated restaurants in `elmenus_ordering`.
-* **Duplicated Branches** : nodeJS script to get duplicated branches in `elmenus_ordering`.
+* **[Duplicated Restaurants](#duplicated-restaurants)** : nodeJS script to duplicated restaurants in `elmenus_ordering`.
+* **[Duplicated Branches](#duplicated-branches)** : nodeJS script to get duplicated branches in `elmenus_ordering`.
 * **Arabic URLs without search results** : nodeJS script to get Arabic URL that might have encoding issues excluding Arabic search results from a group of URLs.
 * **Single (Photo/Review)** : nodeJS script to get single photo/review URLs from a group of results.
 # Ground Rules (بديهيات)
@@ -97,4 +97,45 @@ It's nodeJS script to get restaurants that were **closed** and published in `elm
 ### Example :
 ```
 $ node published_in_elmenus_unpublished_in_elmenus_ordering.js > report.csv
+```
+# Duplicated Restaurants
+It's a nodeJS script to duplicated restaurants in elmenus_ordering
+### Example :
+```
+$ node script_404.js > report.csv
+```
+### Query :
+```SQL
+SELECT restaurant.id as restaurant_id, restaurant.uuid as res_uuid, restaurant.name_en as res_name_en, restaurant.city_uuid as city_uuid, city.name_en as city_name_en, report.replicas
+FROM (
+	SELECT name_en, city_uuid, count(*) AS replicas
+	FROM elmenus_ordering.restaurant
+	GROUP BY name_en, city_uuid
+	HAVING replicas > 1) AS report , elmenus_ordering.restaurant, elmenus_ordering.city
+WHERE  restaurant.name_en = report.name_en
+AND restaurant.city_uuid = report.city_uuid
+AND restaurant.city_uuid = city.uuid
+ORDER BY replicas DESC, report.name_en ASC
+```
+# Duplicated Branches
+It's a nodeJS script to get duplicated branches in `elmenus_ordering`.
+### Example :
+```
+$ node script_404.js > report.csv
+```
+### Query :
+```SQL
+SELECT branch.id AS branch_id, report.restaurant_uuid, report.name_en AS restaurant_name, branch.address_en, branch.area_uuid, area.name_en AS area_name, branch.state, report.replicas
+FROM branch, area, (
+	SELECT branch.uuid as branch_uuid, branch.restaurant_uuid, restaurant.name_en, branch.address_en, branch.area_uuid, branch.zone_uuid, count(*) as replicas
+	FROM elmenus_ordering.restaurant, elmenus_ordering.branch
+	WHERE restaurant.uuid = branch.restaurant_uuid
+	GROUP BY restaurant.id, branch.address_en, branch.area_uuid
+	HAVING replicas > 1) as report
+WHERE branch.address_en = report.address_en
+AND branch.area_uuid = report.area_uuid
+AND report.zone_uuid = branch.zone_uuid
+AND branch.restaurant_uuid = report.restaurant_uuid
+AND branch.area_uuid = area.uuid
+ORDER BY replicas desc, report.name_en, report.address_en
 ```
