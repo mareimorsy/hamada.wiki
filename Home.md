@@ -4,7 +4,7 @@ Here is a documentation for how to use the following tools to help you analyzing
 * **[ELB Crawler](#elb-crawler)** : It's a nodeJS script which extracts 404 links from Amazon Elastic Load Balancer.
 * **[404.sh](#404sh)** : It's a BASH script which extracts actual 404 links from a bunch of links like GWT sample.
 * **[Shortcode (encoder/decoder)](#shortcode-encoderdecoder)** : nodeJS scripts to convert restaurant shortcode to ID and vice versa.
-* **Published in legacy DB and return 404** : nodeJS script to get restaurants that returns 404 from ELB or GWT sample and were published in `elmenus` DB.
+* **[Published in legacy DB and return 404](#published-in-legacy-db-and-return-404)** : nodeJS script to get restaurants that returns 404 from ELB or GWT sample and were published in `elmenus` DB.
 * **Published in elmenus and unpublished in elmenus_ordering** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **Published In v4 but unpublished in v5** : nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **Published in elmenus and unpublished in elmenus_ordering** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
@@ -65,4 +65,9 @@ $ node decoder v4w5
 $ ./encoder.js 5
 $ ./decoder.js v4w5
 ```
- 
+# Published in legacy DB and return 404
+it's a nodeJS script to get restaurants that returns 404 from ELB or GWT sample and were published in elmenus DB. If you're just wanna know the key difference between this script and the other ones. This script gets only actual 404 results, not just getting whatever it finds in DB. PS : you have to provide a 404 links file called `404_links` in order to start using the script.
+### Example :
+```
+node script_404.js > 404_report.csv
+```
