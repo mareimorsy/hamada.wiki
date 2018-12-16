@@ -73,7 +73,22 @@ $ node script_404.js > 404_report.csv
 ```
 # Published in elmenus and unpublished in elmenus_ordering
 It's a nodeJS script to get restaurants that were **closed** and **published** in elmenus DB and unpublished in elmenus_ordering.
-### Example
+### Example :
 ```
 node published_in_elmenus_unpublished_in_elmenus_ordering > report.csv
 ````
+# Published In v4 but unpublished in v5
+it's a nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
+### Query :
+```sql
+SELECT elmenus.restaurants.id v4_id, elmenus_ordering.restaurant.id AS v5_id, elmenus.restaurants.name_en AS v4_name , elmenus_ordering.restaurant.name_en AS v5_name, elmenus.restaurants.flag AS v4_state, elmenus_ordering.restaurant.state AS v5_state
+FROM elmenus.restaurants
+JOIN elmenus_ordering.restaurant
+ON elmenus.restaurants.id = elmenus_ordering.restaurant.id
+WHERE elmenus.restaurants.flag <> 0 AND elmenus_ordering.restaurant.state = 'UNPUBLISHED'
+ORDER BY v4_state ASC
+```
+### Example :
+```
+$ node published_in_v4_but_unpublished_in_v5.js > report.csv
+```
