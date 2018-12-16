@@ -6,8 +6,8 @@ Here is a documentation for how to use the following tools to help you analyzing
 * **[Shortcode (encoder/decoder)](#shortcode-encoderdecoder)** : nodeJS scripts to convert restaurant shortcode to ID and vice versa.
 * **[Published in legacy DB and return 404](#published-in-legacy-db-and-return-404)** : nodeJS script to get restaurants that returns 404 from ELB or GWT sample and were published in `elmenus` DB.
 * **[Published in elmenus and unpublished in elmenus_ordering](#published-in-elmenus-and-unpublished-in-elmenus_ordering)** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
-* **Published In v4 but unpublished in v5** : nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
-* **Published in elmenus and unpublished in elmenus_ordering** : nodeJS script to get restaurants that were closed and published in `elmenus` DB and unpublished in `elmenus_ordering`.
+* **[Published In v4 but unpublished in v5](#published-in-v4-but-unpublished-in-v5)** : nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
+* **Published in elmenus and unpublished in elmenus_ordering** : nodeJS script to get restaurants that were **closed** and published in `elmenus` DB and unpublished in `elmenus_ordering`.
 * **Duplicated Restaurants** : nodeJS script to duplicated restaurants in `elmenus_ordering`.
 * **Duplicated Branches** : nodeJS script to get duplicated branches in `elmenus_ordering`.
 * **Arabic URLs without search results** : nodeJS script to get Arabic URL that might have encoding issues excluding Arabic search results from a group of URLs.
@@ -73,22 +73,7 @@ $ node script_404.js > 404_report.csv
 ```
 # Published in elmenus and unpublished in elmenus_ordering
 It's a nodeJS script to get restaurants that were **closed** and **published** in elmenus DB and unpublished in elmenus_ordering.
-### Example :
+### Example
 ```
 node published_in_elmenus_unpublished_in_elmenus_ordering > report.csv
 ````
-# Published In v4 but unpublished in v5
-it's a nodeJS script to get restaurants that were published in `elmenus` DB and unpublished in `elmenus_ordering`.
-### Query :
-```sql
-SELECT elmenus.restaurants.id v4_id, elmenus_ordering.restaurant.id AS v5_id, elmenus.restaurants.name_en AS v4_name , elmenus_ordering.restaurant.name_en AS v5_name, elmenus.restaurants.flag AS v4_state, elmenus_ordering.restaurant.state AS v5_state
-FROM elmenus.restaurants
-JOIN elmenus_ordering.restaurant
-ON elmenus.restaurants.id = elmenus_ordering.restaurant.id
-WHERE elmenus.restaurants.flag <> 0 AND elmenus_ordering.restaurant.state = 'UNPUBLISHED'
-ORDER BY v4_state ASC
-```
-### Example :
-```
-$ node published_in_v4_but_unpublished_in_v5.js > report.csv
-```
