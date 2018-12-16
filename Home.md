@@ -36,3 +36,10 @@ $ node elb_crawler.js 2018
 $ node elb_crawler.js
 $ ./elb_crawler.js
 ```
+### Download ELB log files
+```
+$ YEAR=2018;MONTH=11;DAY=28
+$ mkdir -p $YEAR/$MONTH/$DAY
+$ cd $YEAR/$MONTH
+$ aws s3 cp s3://route-stg-logs/elmenus/AWSLogs/733416403288/elasticloadbalancing/us-east-1/$YEAR/$MONTH/$DAY ./DAY --recursive
+```
